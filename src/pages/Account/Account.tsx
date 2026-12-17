@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
-import { UserRound, Mail, Package, LogOut } from "lucide-react";
+import {
+  UserRound,
+  Mail,
+  Package,
+  LogOut,
+  Heart,
+  ChevronRight,
+} from "lucide-react";
 
 import { useAuth } from "../../hooks/useAuth";
 import styles from "./Account.module.scss";
@@ -76,16 +83,29 @@ const Account = () => {
         </div>
 
         <div className={styles.card}>
-          <h2>MIS PEDIDOS</h2>
+          <h2>MI ACTIVIDAD</h2>
 
-          <div className={styles.info}>
-            <Package size={22} />
+          <Link to="/orders" className={styles.activityLink}>
+            <Package size={24} />
 
             <div>
-              <span>Historial de compras</span>
-              <p>Próximamente podrás consultar tus pedidos.</p>
+              <h3>Mis pedidos</h3>
+              <p>Consultá el historial de tus compras.</p>
             </div>
-          </div>
+
+            <ChevronRight size={20} className={styles.chevron} />
+          </Link>
+
+          <Link to="/favorites" className={styles.activityLink}>
+            <Heart size={24} />
+
+            <div>
+              <h3>Mis favoritos</h3>
+              <p>Encontrá todos tus productos guardados.</p>
+            </div>
+
+            <ChevronRight size={20} className={styles.chevron} />
+          </Link>
         </div>
 
         {error && (

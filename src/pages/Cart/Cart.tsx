@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Minus, Plus, Trash2, ArrowLeft } from "lucide-react";
 
 import { useCart } from "../../hooks/useCart";
@@ -12,6 +12,7 @@ const formatPrice = (price: number) =>
   }).format(price);
 
 const Cart = () => {
+  const navigate = useNavigate();
   const { items, removeItem, updateQuantity, clearCart, totalItems, subtotal } =
     useCart();
 
@@ -126,7 +127,7 @@ const Cart = () => {
 
               <div className={styles.summaryRow}>
                 <span>Envío</span>
-                <span>A calcular</span>
+                <span>Gratis</span>
               </div>
 
               <div className={styles.total}>
@@ -134,11 +135,15 @@ const Cart = () => {
                 <strong>{formatPrice(subtotal)}</strong>
               </div>
 
-              <button type="button" className={styles.checkout} disabled>
+              <button
+                type="button"
+                className={styles.checkout}
+                onClick={() => navigate("/checkout")}
+              >
                 FINALIZAR COMPRA
               </button>
 
-              <p>Próximamente: checkout seguro.</p>
+              <p>Compra simulada. No se realizará ningún cobro.</p>
             </aside>
           </div>
         )}
