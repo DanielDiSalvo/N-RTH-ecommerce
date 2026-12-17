@@ -12,6 +12,9 @@ initializeApp({
 
 const db = getFirestore();
 
+const CLOUDINARY_BASE_URL =
+  "https://res.cloudinary.com/mnug5clq/image/upload/f_auto,q_auto,w_800";
+
 const products = [
   {
     id: "north-runner",
@@ -19,7 +22,7 @@ const products = [
     description: "Zapatillas urbanas de alto rendimiento.",
     price: 89990,
     category: "zapatillas",
-    images: ["/images/categories/zapatillas.png"],
+    images: [`${CLOUDINARY_BASE_URL}/zapatillas.png`],
     sizes: ["39", "40", "41", "42", "43"],
     colors: ["Negro"],
     stock: 12,
@@ -31,7 +34,7 @@ const products = [
     description: "Remera oversized de algodón premium.",
     price: 34990,
     category: "remeras",
-    images: ["/images/categories/remeras.png"],
+    images: [`${CLOUDINARY_BASE_URL}/remeras.png`],
     sizes: ["S", "M", "L", "XL"],
     colors: ["Negro"],
     stock: 20,
@@ -43,7 +46,7 @@ const products = [
     description: "Campera térmica de diseño urbano.",
     price: 129990,
     category: "camperas",
-    images: ["/images/categories/camperas.png"],
+    images: [`${CLOUDINARY_BASE_URL}/camperas.png`],
     sizes: ["S", "M", "L", "XL"],
     colors: ["Negro"],
     stock: 8,
@@ -55,7 +58,7 @@ const products = [
     description: "Buzo de algodón con corte oversized.",
     price: 69990,
     category: "buzos",
-    images: ["/images/categories/buzos.png"],
+    images: [`${CLOUDINARY_BASE_URL}/buzos.png`],
     sizes: ["S", "M", "L", "XL"],
     colors: ["Gris oscuro"],
     stock: 15,
@@ -68,7 +71,7 @@ try {
 
   for (const { id, ...data } of products) {
     const productRef = db.collection("products").doc(id);
-    batch.set(productRef, data);
+    batch.create(productRef, data);
   }
 
   await batch.commit();
