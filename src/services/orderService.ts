@@ -2,6 +2,8 @@ import {
   collection,
   addDoc,
   getDocs,
+  getDoc,
+  doc,
   query,
   orderBy,
   serverTimestamp,
@@ -40,4 +42,25 @@ export const getOrders = async (userId: string): Promise<Order[]> => {
       createdAt: data.createdAt.toDate(),
     } as Order;
   });
+};
+
+export const getOrderById = async (
+  userId: string,
+  orderId: string,
+): Promise<Order | null> => {
+  const orderRef = doc(getOrdersCollection(userId), orderId);
+
+  const snapshot = await getDoc(orderRef);
+
+  if (!snapshot.exists()) {
+    return null;
+  }
+
+  const data = snapshot.data();
+
+  return {
+    ...data,
+    id: snapshot.id,
+    createdAt: data.createdAt.toDate(),
+  } as Order;
 };

@@ -1,5 +1,8 @@
-import { Routes, Route, useParams } from "react-router";
+import { Routes, Route, useParams, useLocation } from "react-router";
+
 import Navbar from "./components/Navbar/Navbar";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+
 import Home from "./pages/Home/Home";
 import CategoryPage from "./pages/CategoryPage/CategoryPage";
 import ProductDetail from "./pages/ProductDetail/ProductDetail";
@@ -19,9 +22,13 @@ const ProductDetailRoute = () => {
 };
 
 const App = () => {
+  const { pathname } = useLocation();
+
   return (
     <>
-      <Navbar />
+      <ScrollToTop />
+
+      <Navbar key={pathname} />
 
       <Routes>
         <Route path="/" element={<Home />} />

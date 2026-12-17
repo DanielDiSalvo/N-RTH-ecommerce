@@ -2,23 +2,42 @@ import { CheckCircle2, ArrowRight, Package } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router";
 
 import { useAuth } from "../../hooks/useAuth";
+import { useOrder } from "../../hooks/useOrder";
 
 import styles from "./OrderSuccess.module.scss";
 
 const OrderSuccess = () => {
   const { orderId } = useParams();
-  const { user, loading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
 
-  if (loading) {
-    return <p className={styles.status}>Cargando sesión...</p>;
+  const { order, loading, error } = useOrder(user?.uid, orderId);
+
+  if (authLoading || loading) {
+    return <p className={styles.status}>Verificando tu pedido...</p>;
   }
 
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
-  if (!orderId) {
-    return <Navigate to="/" replace />;
+  if (error) {
+    return (
+      <main className={styles.page}>
+        <div className={styles.container}>
+          <p role="alert">{error}</p>
+
+          <div className={styles.actions}>
+            <Link to="/orders" className={styles.primary}>
+              VER MIS PEDIDOS
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (!orderId || !order) {
+    return <Navigate to="/orders" replace />;
   }
 
   return (
@@ -43,7 +62,7 @@ const OrderSuccess = () => {
 
           <div>
             <span>Número de pedido</span>
-            <strong>{orderId}</strong>
+            <strong>{order.id}</strong>
           </div>
         </div>
 
