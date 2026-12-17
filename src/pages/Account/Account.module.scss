@@ -1,0 +1,146 @@
+
+@use "../../styles/variables" as *;
+
+.page {
+  min-height: 80vh;
+  padding: 80px 24px;
+  background: $color-black;
+  color: $color-white;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.heading {
+  margin-bottom: 40px;
+
+  > span {
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    margin: 16px 0;
+    font-size: clamp(36px, 7vw, 56px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+
+    span {
+      color: $color-accent;
+    }
+  }
+
+  p {
+    color: #a3a3a3;
+    font-size: 15px;
+  }
+}
+
+.card {
+  padding: 28px;
+  margin-bottom: 24px;
+  background: #1b1b1b;
+  border: 1px solid #333;
+
+  h2 {
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+
+  svg {
+    flex-shrink: 0;
+    color: $color-accent;
+  }
+
+  div {
+    min-width: 0;
+  }
+
+  span {
+    color: #a3a3a3;
+    font-size: 12px;
+  }
+
+  p {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  & + & {
+    border-top: 1px solid #333;
+  }
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 24px;
+  background: transparent;
+  border: 1px solid $color-accent;
+  color: $color-accent;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover:not(:disabled) {
+    background: $color-accent;
+    color: $color-black;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  margin-bottom: 20px;
+  padding: 12px;
+  border-left: 2px solid #ff4d4d;
+  background: rgba(255, 77, 77, 0.08);
+  color: #ff8080;
+  font-size: 13px;
+}
+
+.backLink {
+  display: block;
+  margin-top: 24px;
+  text-align: center;
+  color: #a3a3a3;
+  font-size: 13px;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 48px 20px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

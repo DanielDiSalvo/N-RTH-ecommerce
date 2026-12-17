@@ -1,10 +1,14 @@
-import { Search, ShoppingBag, UserRound } from "lucide-react";
+import { Search, ShoppingBag, UserRound, UserRoundCheck } from "lucide-react";
+
 import { Link, NavLink } from "react-router";
 import { useCart } from "../../hooks/useCart";
+import { useAuth } from "../../hooks/useAuth";
+
 import styles from "./Navbar.module.scss";
 
 const Navbar = () => {
   const { totalItems } = useCart();
+  const { user, loading } = useAuth();
 
   return (
     <header className={styles.header}>
@@ -32,9 +36,26 @@ const Navbar = () => {
             <Search size={21} />
           </button>
 
-          <button type="button" aria-label="Mi cuenta">
-            <UserRound size={21} />
-          </button>
+          {loading ? (
+            <button type="button" aria-label="Cargando sesión" disabled>
+              <UserRound size={21} />
+            </button>
+          ) : (
+            <Link
+              to={user ? "/account" : "/login"}
+              className={`${styles.accountLink} ${
+                user ? styles.authenticated : ""
+              }`}
+              aria-label={user ? "Mi cuenta" : "Iniciar sesión"}
+              title={
+                user
+                  ? `Hola, ${user.displayName || user.email}`
+                  : "Iniciar sesión"
+              }
+            >
+              {user ? <UserRoundCheck size={21} /> : <UserRound size={21} />}
+            </Link>
+          )}
 
           <Link
             to="/cart"
