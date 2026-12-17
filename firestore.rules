@@ -1,0 +1,112 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    function isValidString(value, maxLength) {
+      return value is string
+        && value.size() > 0
+        && value.size() <= maxLength;
+    }
+
+    function hasExactFields(data, fields) {
+      return data.keys().hasAll(fields)
+        && data.keys().hasOnly(fields);
+    }
+
+    function isValidShippingAddress(address) {
+      return address is map
+        && hasExactFields(address, [
+          'fullName',
+          'email',
+          'phone',
+          'address',
+          'city',
+          'province',
+          'postalCode'
+        ])
+        && isValidString(address.fullName, 120)
+        && isValidString(address.email, 254)
+        && isValidString(address.phone, 30)
+        && isValidString(address.address, 250)
+        && isValidString(address.city, 100)
+        && isValidString(address.province, 100)
+        && isValidString(address.postalCode, 20);
+    }
+
+    function isValidOrder(data, userId) {
+      return hasExactFields(data, [
+          'userId',
+          'items',
+          'shippingAddress',
+          'subtotal',
+          'shippingCost',
+          'total',
+          'status',
+          'paymentMethod',
+          'createdAt'
+        ])
+        && data.userId == userId
+        && data.items is list
+        && data.items.size() > 0
+        && data.items.size() <= 100
+        && isValidShippingAddress(data.shippingAddress)
+        && data.subtotal is number
+        && data.subtotal > 0
+        && data.subtotal <= 100000000
+        && data.shippingCost is number
+        && data.shippingCost == 0
+        && data.total is number
+        && data.total == data.subtotal
+        && data.status == 'confirmed'
+        && data.paymentMethod == 'simulated'
+        && data.createdAt == request.time;
+    }
+
+    // Public product catalog
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // User favorites
+    match /users/{userId}/favorites/{productId} {
+
+      allow read, delete: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && hasExactFields(request.resource.data, [
+          'productId',
+          'createdAt'
+        ])
+        && request.resource.data.productId == productId
+        && request.resource.data.createdAt == request.time
+        && exists(
+          /databases/$(database)/documents/products/$(productId)
+        );
+
+      allow update: if false;
+    }
+
+    // User orders
+    match /users/{userId}/orders/{orderId} {
+
+      allow read: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && isValidOrder(request.resource.data, userId);
+
+      allow update, delete: if false;
+    }
+
+    // Deny access to undefined collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
