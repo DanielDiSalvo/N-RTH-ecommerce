@@ -1,6 +1,8 @@
-import { Heart } from "lucide-react";
 import { Link } from "react-router";
+
 import type { Product } from "../../types/product";
+import FavoriteButton from "../FavoriteButton/FavoriteButton";
+
 import styles from "./ProductCard.module.scss";
 
 interface ProductCardProps {
@@ -25,13 +27,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
           <img src={product.images[0]} alt={product.name} />
         </Link>
 
-        <button
+        <FavoriteButton
+          productId={product.id}
+          productName={product.name}
           className={styles.favorite}
-          aria-label={`Agregar ${product.name} a favoritos`}
-          type="button"
-        >
-          <Heart size={20} />
-        </button>
+        />
       </div>
 
       <div className={styles.info}>

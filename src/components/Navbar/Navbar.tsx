@@ -5,6 +5,7 @@ import {
   UserRound,
   UserRoundCheck,
   X,
+  Heart,
 } from "lucide-react";
 
 import { Link, NavLink } from "react-router";
@@ -84,6 +85,15 @@ const Navbar = () => {
             {totalItems > 0 && (
               <span className={styles.cartCount}>{totalItems}</span>
             )}
+          </Link>
+
+          <Link
+            to="/favorites"
+            className={styles.accountLink}
+            aria-label="Mis favoritos"
+            title="Mis favoritos"
+          >
+            <Heart size={21} />
           </Link>
         </div>
       </div>

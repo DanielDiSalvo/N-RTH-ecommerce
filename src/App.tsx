@@ -7,6 +7,7 @@ import Cart from "./pages/Cart/Cart";
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
 import Account from "./pages/Account/Account";
+import Favorites from "./pages/Favorites/Favorites";
 
 const ProductDetailRoute = () => {
   const { productId } = useParams();
@@ -27,6 +28,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/favorites" element={<Favorites />} />
         <Route path="*" element={<h1>Página no encontrada</h1>} />
       </Routes>
     </>
