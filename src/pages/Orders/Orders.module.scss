@@ -154,11 +154,13 @@
   min-width: 0;
 
   h3 {
+    margin: 0;
     font-size: 16px;
     font-weight: 700;
   }
 
   p {
+    margin: 0;
     font-size: 13px;
     color: #777;
   }
@@ -262,10 +264,6 @@
 
   .itemInfo h3 {
     font-size: 13px;
-    h3,
-    p {
-      margin: 0;
-    }
   }
 
   .itemPrice {
