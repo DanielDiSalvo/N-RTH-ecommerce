@@ -1,0 +1,129 @@
+@use "../../styles/variables" as *;
+
+.search {
+  width: 100%;
+  background: $color-black;
+  color: $color-white;
+  border-top: 1px solid #252525;
+  border-bottom: 1px solid #252525;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 6px;
+
+  &:focus-within {
+    border-color: $color-accent;
+  }
+
+  > svg {
+    color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $color-white;
+    font-size: 16px;
+
+    &::placeholder {
+      color: #777;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: $color-white;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+}
+
+.results {
+  margin-top: 20px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.resultsCount {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-bottom: 1px solid #252525;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #1a1a1a;
+  }
+
+  img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  strong {
+    font-size: 14px;
+    color: $color-accent;
+  }
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+  font-size: 14px;
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+}

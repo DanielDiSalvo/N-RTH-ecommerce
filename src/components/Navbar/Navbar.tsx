@@ -1,14 +1,25 @@
-import { Search, ShoppingBag, UserRound, UserRoundCheck } from "lucide-react";
+import { useState } from "react";
+import {
+  Search,
+  ShoppingBag,
+  UserRound,
+  UserRoundCheck,
+  X,
+} from "lucide-react";
 
 import { Link, NavLink } from "react-router";
 import { useCart } from "../../hooks/useCart";
 import { useAuth } from "../../hooks/useAuth";
+
+import ProductSearch from "../ProductSearch/ProductSearch";
 
 import styles from "./Navbar.module.scss";
 
 const Navbar = () => {
   const { totalItems } = useCart();
   const { user, loading } = useAuth();
+
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
     <header className={styles.header}>
@@ -32,8 +43,14 @@ const Navbar = () => {
         </nav>
 
         <div className={styles.actions}>
-          <button type="button" aria-label="Buscar">
-            <Search size={21} />
+          <button
+            type="button"
+            aria-label={isSearchOpen ? "Cerrar buscador" : "Buscar"}
+            aria-expanded={isSearchOpen}
+            aria-controls={isSearchOpen ? "product-search" : undefined}
+            onClick={() => setIsSearchOpen((previous) => !previous)}
+          >
+            {isSearchOpen ? <X size={21} /> : <Search size={21} />}
           </button>
 
           {loading ? (
@@ -70,6 +87,8 @@ const Navbar = () => {
           </Link>
         </div>
       </div>
+
+      {isSearchOpen && <ProductSearch onClose={() => setIsSearchOpen(false)} />}
     </header>
   );
 };
