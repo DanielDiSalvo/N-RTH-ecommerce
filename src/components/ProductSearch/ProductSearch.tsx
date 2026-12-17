@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Link } from "react-router";
 
+import { normalizeText } from "../../utils/normalizeText";
 import { useProductsContext } from "../../hooks/useProductsContext";
+
 import styles from "./ProductSearch.module.scss";
 
 interface ProductSearchProps {
@@ -14,13 +16,13 @@ const ProductSearch = ({ onClose }: ProductSearchProps) => {
   const { products } = useProductsContext();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = normalizeText(query);
 
   const results = normalizedQuery
     ? products.filter((product) =>
-        `${product.name} ${product.category} ${product.description}`
-          .toLowerCase()
-          .includes(normalizedQuery),
+        normalizeText(
+          `${product.name} ${product.category} ${product.description}`,
+        ).includes(normalizedQuery),
       )
     : [];
 
