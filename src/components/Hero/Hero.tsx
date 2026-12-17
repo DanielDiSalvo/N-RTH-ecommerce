@@ -25,7 +25,11 @@ const Hero = () => {
       </div>
 
       <div className={styles.image}>
-        <img src="/images/hero.png" alt="Colección urbana NØRTH" />
+        <img
+          src="https://res.cloudinary.com/mnug5clq/image/upload/f_auto,q_auto,w_1600/v1797475376/hero.png"
+          alt="Colección urbana NØRTH"
+          fetchPriority="high"
+        />
       </div>
     </section>
   );
