@@ -6,9 +6,12 @@ import {
   UserRoundCheck,
   X,
   Heart,
+  Menu,
+  ChevronRight,
 } from "lucide-react";
 
 import { Link, NavLink } from "react-router";
+
 import { useCart } from "../../hooks/useCart";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -16,31 +19,60 @@ import ProductSearch from "../ProductSearch/ProductSearch";
 
 import styles from "./Navbar.module.scss";
 
+type ActivePanel = "search" | "menu" | null;
+
+const navigation = [
+  { label: "Inicio", path: "/" },
+  { label: "Zapatillas", path: "/category/zapatillas" },
+  { label: "Remeras", path: "/category/remeras" },
+  { label: "Camperas", path: "/category/camperas" },
+  { label: "Buzos", path: "/category/buzos" },
+];
+
 const Navbar = () => {
   const { totalItems } = useCart();
   const { user, loading } = useAuth();
 
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState<ActivePanel>(null);
+
+  const isSearchOpen = activePanel === "search";
+  const isMenuOpen = activePanel === "menu";
+
+  const togglePanel = (panel: ActivePanel) => {
+    setActivePanel((previous) => (previous === panel ? null : panel));
+  };
+
+  const closePanel = () => setActivePanel(null);
 
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <Link to="/" className={styles.logo}>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={isMenuOpen}
+          aria-controls={isMenuOpen ? "mobile-navigation" : undefined}
+          onClick={() => togglePanel("menu")}
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+        <Link to="/" className={styles.logo} onClick={closePanel}>
           NØRTH<span>.</span>
         </Link>
 
-        <nav className={styles.navigation}>
-          <NavLink to="/" end>
-            Inicio
-          </NavLink>
-
-          <NavLink to="/category/zapatillas">Zapatillas</NavLink>
-
-          <NavLink to="/category/remeras">Remeras</NavLink>
-
-          <NavLink to="/category/camperas">Camperas</NavLink>
-
-          <NavLink to="/category/buzos">Buzos</NavLink>
+        <nav className={styles.navigation} aria-label="Navegación principal">
+          {navigation.map(({ label, path }) => (
+            <NavLink
+              key={path}
+              to={path}
+              end={path === "/"}
+              onClick={closePanel}
+            >
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
         <div className={styles.actions}>
@@ -49,7 +81,7 @@ const Navbar = () => {
             aria-label={isSearchOpen ? "Cerrar buscador" : "Buscar"}
             aria-expanded={isSearchOpen}
             aria-controls={isSearchOpen ? "product-search" : undefined}
-            onClick={() => setIsSearchOpen((previous) => !previous)}
+            onClick={() => togglePanel("search")}
           >
             {isSearchOpen ? <X size={21} /> : <Search size={21} />}
           </button>
@@ -70,6 +102,7 @@ const Navbar = () => {
                   ? `Hola, ${user.displayName || user.email}`
                   : "Iniciar sesión"
               }
+              onClick={closePanel}
             >
               {user ? <UserRoundCheck size={21} /> : <UserRound size={21} />}
             </Link>
@@ -79,6 +112,7 @@ const Navbar = () => {
             to="/cart"
             className={styles.cartLink}
             aria-label={`Ver carrito, ${totalItems} productos`}
+            onClick={closePanel}
           >
             <ShoppingBag size={21} />
 
@@ -92,13 +126,39 @@ const Navbar = () => {
             className={styles.accountLink}
             aria-label="Mis favoritos"
             title="Mis favoritos"
+            onClick={closePanel}
           >
             <Heart size={21} />
           </Link>
         </div>
       </div>
 
-      {isSearchOpen && <ProductSearch onClose={() => setIsSearchOpen(false)} />}
+      {isMenuOpen && (
+        <nav
+          id="mobile-navigation"
+          className={styles.mobileNavigation}
+          aria-label="Navegación móvil"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              closePanel();
+            }
+          }}
+        >
+          {navigation.map(({ label, path }) => (
+            <NavLink
+              key={path}
+              to={path}
+              end={path === "/"}
+              onClick={closePanel}
+            >
+              <span>{label}</span>
+              <ChevronRight size={18} />
+            </NavLink>
+          ))}
+        </nav>
+      )}
+
+      {isSearchOpen && <ProductSearch onClose={closePanel} />}
     </header>
   );
 };

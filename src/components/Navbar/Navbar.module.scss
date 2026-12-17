@@ -1,4 +1,3 @@
-
 @use "../../styles/variables" as *;
 
 .header {
@@ -127,8 +126,130 @@
   font-weight: 800;
 }
 
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 4px;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.mobileNavigation {
+  display: none;
+}
+
+.header {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 4px;
+  }
+}
+
 @media (max-width: 900px) {
+  .container {
+    gap: 20px;
+  }
+
   .navigation {
     display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .mobileNavigation {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 24px 16px;
+    background: $color-black;
+    border-top: 1px solid #333;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.2s;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid #333;
+      }
+
+      svg {
+        color: #777;
+        flex-shrink: 0;
+      }
+
+      &:hover,
+      &[aria-current="page"] {
+        color: $color-accent;
+
+        svg {
+          color: $color-accent;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+
+  .mobileNavigation {
+    padding: 8px 16px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .actions {
+    gap: 8px;
+
+    svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+
+  .cartCount {
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
   }
 }
