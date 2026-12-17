@@ -117,7 +117,7 @@ const Checkout = () => {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" state={{ from: "/checkout" }} replace />;
   }
 
   if (items.length === 0 && !submitting) {

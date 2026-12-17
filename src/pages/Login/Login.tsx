@@ -1,13 +1,28 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 import { Eye, EyeOff, ArrowRight } from "lucide-react";
-import styles from "../../styles/Auth.module.scss";
 
 import { useAuth } from "../../hooks/useAuth";
+
+import styles from "../../styles/Auth.module.scss";
+
+const allowedRedirects = [
+  "/checkout",
+  "/account",
+  "/favorites",
+  "/orders",
+  "/cart",
+];
 
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from;
+
+  const redirectTo =
+    typeof from === "string" && allowedRedirects.includes(from) ? from : "/";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +40,8 @@ const Login = () => {
 
     try {
       await login(email.trim(), password);
-      navigate("/", { replace: true });
+
+      navigate(redirectTo, { replace: true });
     } catch {
       setError("No pudimos iniciar sesión. Verificá tus credenciales.");
     } finally {
@@ -38,9 +54,11 @@ const Login = () => {
       <div className={styles.container}>
         <div className={styles.heading}>
           <span>NØRTH / MI CUENTA</span>
+
           <h1>
             BIENVENIDO<span>.</span>
           </h1>
+
           <p>Iniciá sesión para continuar.</p>
         </div>
 
